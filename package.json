@@ -1,5 +1,12 @@
 {
-  "dependencies": {
-    "bootstrap-icons": "^1.13.1"
+  "name": "simple-image-converter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
   }
 }

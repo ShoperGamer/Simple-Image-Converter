@@ -37,10 +37,10 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== HEADER ===== */
+/* ===== HEADER & NAVBAR ===== */
 .top-bar {
   background: var(--grad);
-  padding: 0.7rem 1.25rem;
+  padding: 0.65rem 1.25rem;
   position: sticky;
   top: 0;
   left: 0;
@@ -54,6 +54,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   width: 100%;
 }
 .app-title {
@@ -64,7 +66,43 @@ body {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  white-space: nowrap;
 }
+
+/* Navbar External Links */
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255,255,255,0.12);
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+.nav-pill {
+  background: transparent;
+  color: rgba(255,255,255,0.92);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--trans);
+}
+.nav-pill:hover {
+  color: #3a0ca3;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Right Action Buttons (Lang + Dark Mode) */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.lang-toggle,
 .dark-toggle {
   background: rgba(255,255,255,0.15);
   border: 1px solid rgba(255,255,255,0.3);
@@ -76,13 +114,17 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 700;
   line-height: 1;
   padding: 0;
   flex-shrink: 0;
   transition: var(--trans);
 }
-.dark-toggle:hover { background: rgba(255,255,255,0.28); }
+.lang-toggle:hover,
+.dark-toggle:hover {
+  background: rgba(255,255,255,0.28);
+}
 
 /* ===== WORKSPACE ===== */
 .workspace {
@@ -151,6 +193,8 @@ body {
 .file-list-ul {
   max-height: 280px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   border-radius: 8px;
   border: 1px solid var(--border);
   margin: 0;
@@ -160,9 +204,8 @@ body {
 .file-item {
   background: var(--surface) !important;
   border-color: var(--border) !important;
-  cursor: grab;
   user-select: none;
-  touch-action: none;
+  touch-action: pan-y; /* อนุญาตให้ใช้นิ้วเลื่อนขึ้น-ลงได้ปกติ */
   min-width: 0;
   width: 100%;
   transition: background 0.15s;
@@ -170,6 +213,20 @@ body {
 .file-item:hover { background: #f8f9fa !important; }
 .file-item.dragging { opacity: 0.5; background: #e9ecef !important; border: 2px dashed var(--primary) !important; }
 .file-item.over    { border-top: 2px solid var(--primary) !important; }
+
+/* ตัวจับลาก (เฉพาะไอคอน ☰ เท่านั้นที่บล็อกการ scroll เพื่อใช้ลากสลับตำแหน่ง) */
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+  padding: 0.35rem 0.5rem 0.35rem 0.15rem;
+  margin-left: -0.15rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.drag-handle:active { cursor: grabbing; }
+
 .file-thumb { width: 36px; height: 36px; object-fit: cover; border-radius: 4px; background: #eee; flex-shrink: 0; }
 
 /* ===== CONTROLS ===== */
@@ -185,10 +242,10 @@ body {
 }
 
 /* ===== ACTION BUTTONS ===== */
-.action-row { 
-  display: grid; 
+.action-row {
+  display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem; 
+  gap: 0.75rem;
   width: 100%;
 }
 .btn-action {
@@ -223,14 +280,48 @@ body {
 
 /* ===== RESULTS ===== */
 #result-area { display: flex; flex-direction: column; gap: 0.5rem; }
-.preview-container { max-height: 420px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; background: #f8f9fa; }
+.preview-container { max-height: 420px; overflow-y: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; background: #f8f9fa; }
 .preview-image { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
 .preview-pdf   { width: 100%; height: 450px; border: none; }
+.size-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(37, 117, 252, 0.12);
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
 
-/* ===== MODAL ===== */
+/* ===== MODAL & CLEAR INPUT ===== */
 .modal-content { border-radius: var(--radius); border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
 .modal-header  { background: var(--grad); color: #fff; border-radius: var(--radius) var(--radius) 0 0; border: none; }
 .modal-title   { font-weight: 600; font-size: 1rem; }
+
+.input-clear-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-clear-wrap .form-control {
+  padding-right: 2.3rem;
+}
+.input-clear-btn {
+  position: absolute;
+  right: 0.55rem;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  transition: color 0.15s;
+}
+.input-clear-btn:hover {
+  color: var(--text);
+}
 
 /* ===== DARK MODE ===== */
 body.dark-mode {
@@ -261,16 +352,34 @@ body.dark-mode .btn-secondary       { background: #2d3142; color: var(--text); b
 body.dark-mode .list-group-item     { background: #1e2130; border-color: var(--border); color: var(--text); }
 body.dark-mode .text-muted,
 body.dark-mode .form-text           { color: var(--muted) !important; }
+body.dark-mode .size-badge          { background: rgba(77, 171, 247, 0.15); color: #74c0fc; }
 
 /* ===== RESPONSIVE: MOBILE ===== */
+@media (max-width: 767px) {
+  .top-bar { padding: 0.6rem 0.85rem; }
+  .top-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-pill {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.5rem;
+  }
+}
+
 @media (max-width: 575px) {
   .workspace   { padding: 0.75rem; gap: 0.75rem; }
   .panel       { padding: 0.875rem; gap: 0.75rem; }
   .dropzone    { padding: 1.25rem 0.75rem; }
   .dropzone-icon { width: 2rem; height: 2rem; }
-  .file-list-ul { max-height: 180px; }
+  .file-list-ul { max-height: 220px; }
   .preview-pdf { height: 300px; }
-  
+
   .action-row  { gap: 0.5rem; }
   .btn-action  { font-size: 0.82rem; padding: 0.65rem 0.3rem; gap: 0.25rem; }
 }

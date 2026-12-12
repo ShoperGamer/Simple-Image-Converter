@@ -4,9 +4,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Image Converter</title>
-  <meta name="description" content="บริการแปลงไฟล์รูปภาพออนไลน์ฟรี แปลงรูปภาพเป็น JPG, PNG, WEBP, AVIF, SVG หรือรวมไฟล์ภาพเป็น PDF ได้ง่ายๆ ปลอดภัย รวดเร็ว รองรับการใช้งานบนมือถือ" />
+  <meta name="description" content="บริการแปลงไฟล์รูปภาพออนไลน์ฟรี แปลงรูปภาพเป็น JPG, PNG, WEBP, AVIF, SVG, HEIC ลดขนาด PDF หรือรวมไฟล์ภาพเป็น PDF ได้ง่ายๆ ปลอดภัย รวดเร็ว รองรับการใช้งานบนมือถือ" />
   <meta name="author" content="Shoper Gamer,Charifkub,Animexo" />
-  <meta name="robots" content="index, follow" />  
+  <meta name="robots" content="index, follow" />
   <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" />
   <link rel="icon" href="bootstrap/logo.webp" type="image/x-icon">
   <link rel="stylesheet" href="style.css" />
@@ -22,14 +22,25 @@
             <path d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2M14 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1"/>
             <path d="M10.648 7.646a.5.5 0 0 1 .577-.093L15.002 9.5V14h-14v-2l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71z"/>
           </svg>
-          Image Converter
+          <span>Image Converter</span>
         </h1>
-        <button id="toggle-dark-mode" class="dark-toggle" title="โหมดมืด" aria-label="สลับโหมดมืด">
-          <svg xmlns="http://www.w3.org/2000/svg" width="1.05em" height="1.05em" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278"/>
-            <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/>
-          </svg>
-        </button>
+
+        <nav class="top-nav" aria-label="เครื่องมืออื่นๆ">
+          <a href="https://linklift.pages.dev/thaiocr/" target="_blank" rel="noopener noreferrer" class="nav-pill">Thai OCR</a>
+          <a href="https://swiftqr.pages.dev/" target="_blank" rel="noopener noreferrer" class="nav-pill">SwiftQR</a>
+          <a href="https://slicepix.pages.dev/" target="_blank" rel="noopener noreferrer" class="nav-pill">Slicepix</a>
+          <a href="https://ai-bg-remove.pages.dev/" target="_blank" rel="noopener noreferrer" class="nav-pill">AI BG Remove</a>
+        </nav>
+
+        <div class="top-actions">
+          <button id="toggle-lang" class="lang-toggle" title="Switch Language" aria-label="สลับภาษา">EN</button>
+          <button id="toggle-dark-mode" class="dark-toggle" title="โหมดมืด" aria-label="สลับโหมดมืด">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1.05em" height="1.05em" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278"/>
+              <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -40,18 +51,27 @@
           <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="dropzone-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="M8 2a5.53 5.53 0 0 0-3.594 1.342c-.766.66-1.321 1.52-1.464 2.383C1.266 6.095 0 7.555 0 9.318 0 11.366 1.708 13 3.781 13h8.906C14.502 13 16 11.57 16 9.773c0-1.636-1.242-2.969-2.834-3.194C12.923 3.999 10.69 2 8 2m.354 3.146a.5.5 0 0 1 .708 0l2.5 2.5a.5.5 0 0 1-.708.708L9 6.586V10.5a.5.5 0 0 1-1 0V6.586L6.146 8.354a.5.5 0 1 1-.708-.708z"/>
           </svg>
-          <p class="dropzone-title">ลากไฟล์มาวางที่นี่</p>
-          <p class="dropzone-hint">หรือ คลิกเพื่อเลือกไฟล์</p>
-          <small class="dropzone-types">PNG · JPG · PDF · WEBP · AVIF · GIF · SVG</small>
+          <p class="dropzone-title" data-i18n="drop_title">ลากไฟล์มาวางที่นี่</p>
+          <p class="dropzone-hint" data-i18n="drop_hint">หรือ คลิกเพื่อเลือกไฟล์</p>
+          <small class="dropzone-types">PNG · JPG · PDF · WEBP · AVIF · GIF · SVG · HEIC</small>
         </div>
 
         <div id="file-list-header" class="list-header" style="display:none">
           <span id="file-count" class="badge-count"></span>
-          <button id="clear-all-btn" class="btn btn-sm btn-outline-danger" disabled aria-label="ลบไฟล์ทั้งหมด">
-            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" class="me-1" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92H4.885a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
-            </svg>ลบทั้งหมด
-          </button>
+          <div class="d-flex align-items-center gap-2">
+            <button id="sort-files-btn" class="btn btn-sm btn-outline-primary" disabled aria-label="เรียงลำดับไฟล์ตามตัวเลขด้านหน้า">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" class="me-1" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M12.438 1.668V7H11.39V2.684h-.051l-1.211.859v-.969l1.262-.906h1.046z"/>
+                <path fill-rule="evenodd" d="M11.36 14.098c-1.137 0-1.708-.657-1.762-1.278h1.004c.058.223.343.45.773.45.824 0 1.164-.829 1.133-1.856h-.059c-.148.39-.57.742-1.261.742-.91 0-1.72-.613-1.72-1.758 0-1.148.848-1.835 1.973-1.835 1.09 0 2.063.636 2.063 2.687 0 1.867-.723 2.848-2.145 2.848zm.062-2.735c.504 0 .933-.336.933-.972 0-.633-.398-1.008-.94-1.008-.52 0-.927.375-.927 1 0 .64.418.98.934.98"/>
+                <path d="M4.5 2.5a.5.5 0 0 0-1 0v9.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L4.5 12.293z"/>
+              </svg><span data-i18n="sort_files">เรียง 1-9</span>
+            </button>
+            <button id="clear-all-btn" class="btn btn-sm btn-outline-danger" disabled aria-label="ลบไฟล์ทั้งหมด">
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" class="me-1" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92H4.885a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+              </svg><span data-i18n="clear_all">ลบทั้งหมด</span>
+            </button>
+          </div>
         </div>
 
         <ul id="file-list" class="list-group list-group-flush file-list-ul" style="display:none"></ul>
@@ -60,22 +80,19 @@
       <main class="panel control-panel">
         <div class="ctrl-row">
           <div class="ctrl-group">
-            <label for="format-select" class="ctrl-label">นามสกุลที่ต้องการแปลง</label>
+            <label for="format-select" class="ctrl-label" data-i18n="label_format">นามสกุลที่ต้องการแปลง</label>
             <select id="format-select" class="form-select">
               <option value="jpg">JPG</option>
               <option value="png">PNG</option>
               <option value="webp">WEBP</option>
               <option value="avif">AVIF</option>
               <option value="svg">SVG</option>
-              <option value="perpdf">PDF (แยกไฟล์)</option>
+              <option value="perpdf" data-i18n="opt_perpdf">PDF (แยกไฟล์)</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label for="pdf-type-select" class="ctrl-label">ประเภท PDF</label>
-            <select id="pdf-type-select" class="form-select">
-              <option value="color">สี</option>
-              <option value="grayscale">ขาวดำ</option>
-            </select>
+            <label for="pdf-type-select" class="ctrl-label" data-i18n="label_pdf_type">ประเภท PDF</label>
+            <select id="pdf-type-select" class="form-select"></select>
           </div>
         </div>
 
@@ -85,13 +102,13 @@
               <path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z"/>
               <path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3M3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9z"/>
             </svg>
-            <span>แปลงตามตัวเลือก</span>
+            <span data-i18n="btn_convert_opt">แปลงตามตัวเลือก</span>
           </button>
           <button id="convert-btn" class="btn-action btn-action-blue" disabled>
             <svg xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path fill-rule="evenodd" d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm5.5 1.5v2a1 1 0 0 0 1 1h2zM4.165 13.668c.09.18.23.343.438.419.207.075.412.04.58-.03.318-.13.635-.436.926-.786.333-.401.683-.927 1.021-1.51a11.651 11.651 0 0 1 1.997-.406c.3.383.61.713.91.95.28.22.603.403.934.417a.856.856 0 0 0 .51-.138c.155-.101.27-.247.354-.416.09-.181.145-.37.138-.563a.844.844 0 0 0-.2-.518c-.226-.27-.596-.4-.96-.465a5.76 5.76 0 0 0-1.335-.05 10.954 10.954 0 0 1-.98-1.686c.25-.66.437-1.284.52-1.794.036-.218.055-.426.048-.614a1.238 1.238 0 0 0-.127-.538.7.7 0 0 0-.477-.365c-.202-.043-.41 0-.601.077-.377.15-.576.47-.651.823-.073.34-.04.736.046 1.136.088.406.238.848.43 1.295a19.951 19.951 0 0 1-1.062 2.227 7.662 7.662 0 0 0-1.482.645c-.154.084-.29.176-.408.277l-.01.008a1.383 1.383 0 0 0-.43.595.632.632 0 0 0 .042.613zm3.502-4.725c-.214.465-.435.913-.664 1.335.417.157.84.298 1.266.422.19-.387.352-.777.48-1.168a12.56 12.56 0 0 0-.688-.838l-.394.249zM5.523 12.424c.14-.082.293-.162.459-.238a7.878 7.878 0 0 1-.45.606c-.28.337-.498.516-.635.572a.266.266 0 0 1-.035.012.282.282 0 0 1-.026-.044c-.056-.11-.054-.216.04-.36.106-.165.319-.354.647-.548zm2.455-1.647c-.119.025-.237.05-.356.078a21.161 21.161 0 0 0 .58-1.229c.178.197.34.385.488.561-.225.2-.462.4-.712.59zM8.2 6.57c-.012.18-.03.355-.058.513c-.07.382-.19.82-.36 1.3a14.2 14.2 0 0 0 .49-.893c.09-.193.167-.384.23-.572a.372.372 0 0 0-.012-.132a.152.152 0 0 0-.065-.084c-.039-.023-.092-.023-.225-.132z"/>
+              <path fill-rule="evenodd" d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm5.5 1.5v2a1 1 0 0 0 1 1h2z"/>
             </svg>
-            <span>รวมเป็น PDF</span>
+            <span data-i18n="btn_merge_pdf">รวมเป็น PDF</span>
           </button>
         </div>
 
@@ -110,32 +127,37 @@
     </div>
   </div>
 
+  <!-- Modal ตั้งชื่อไฟล์ -->
   <div class="modal fade" id="filenameModal" tabindex="-1" aria-labelledby="filenameModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="filenameModalLabel">ตั้งชื่อไฟล์</h5>
+          <h5 class="modal-title" id="filenameModalLabel" data-i18n="modal_title">ตั้งชื่อไฟล์</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิดหน้าต่าง"></button>
         </div>
         <div class="modal-body">
           <div class="mb-3">
-            <label for="filename-input" class="form-label">ชื่อไฟล์ (ไม่ต้องใส่นามสกุล)</label>
-            <input type="text" class="form-control" id="filename-input" placeholder="เช่น: my_file">
-            <div class="form-text">ระบบจะรันตัวเลขต่อท้ายให้อัตโนมัติหากมีหลายไฟล์</div>
+            <label for="filename-input" class="form-label" data-i18n="modal_label">ชื่อไฟล์ (ไม่ต้องใส่นามสกุล)</label>
+            <div class="input-clear-wrap">
+              <input type="text" class="form-control" id="filename-input" placeholder="เช่น: my_file">
+              <button type="button" id="clear-filename-btn" class="input-clear-btn" title="ล้างข้อความ" aria-label="ล้างชื่อไฟล์">&times;</button>
+            </div>
+            <div class="form-text" data-i18n="modal_hint">ระบบจะรันตัวเลขต่อท้ายให้อัตโนมัติหากมีหลายไฟล์</div>
           </div>
           <div class="form-check">
             <input class="form-check-input" type="checkbox" id="use-original-name">
-            <label class="form-check-label" for="use-original-name">ใช้ชื่อไฟล์เดิม</label>
+            <label class="form-check-label" for="use-original-name" data-i18n="modal_keep_name">ใช้ชื่อไฟล์เดิม</label>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary" id="confirm-filename">ยืนยัน</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btn_cancel">ยกเลิก</button>
+          <button type="button" class="btn btn-primary" id="confirm-filename" data-i18n="btn_confirm">ยืนยัน</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script defer src="index.js"></script>
+    <script type="module" src="dist/index.js"></script>
+
 </body>
 </html>
